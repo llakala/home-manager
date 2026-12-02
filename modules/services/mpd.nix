@@ -33,6 +33,9 @@ in
 
       musicDirectory = mkOption {
         type = with types; either path str;
+        # This isn't correct, but I don't know how mkSettingsChangedOptionModule
+        # is supposed to handle reading the default if it may be unset.
+        default = "unreachable";
         defaultText = lib.literalExpression ''
           ''${home.homeDirectory}/music    if state version < 22.11
           ''${xdg.userDirs.music}          if xdg.userDirs.enable == true
